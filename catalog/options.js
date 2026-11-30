@@ -1,5 +1,6 @@
 // خيارات المنتج: خصم، نفد، عداد عرض، مقاس ولون، تفاصيل. كلها بتتحط في products.js جوه المنتج وكل حاجة اختيارية. مفيش حاجة هنا تتعدل.
 (function(){
+if(window.__opt)return;window.__opt=1;
 var S=window.SHOP,prev=window.show;if(!S||!prev)return;
 var css=document.createElement("style");css.textContent=
 ".po{display:flex;flex-direction:column;gap:7px;margin:2px 0}"+
@@ -30,7 +31,7 @@ window.show=function(cat){
   prev(cat);
   var ps=S.products.filter(function(p){return cat==="الكل"||p.cat===cat});
   [].forEach.call(g.children,function(card,i){
-    var raw=ps[i];if(!raw)return;var p=eff(raw),demo=p!==raw;
+    var raw=ps[i];if(!raw||card.querySelector(".po"))return;var p=eff(raw),demo=p!==raw;
     var im=card.querySelector(".img"),body=card.querySelector(".body"),pr=card.querySelector(".price"),btn=card.querySelector(".btn"),rt=card.querySelector(".rt");
     var onSale=p.price!=null&&p.oldPrice>p.price&&(!p.endsAt||live(p));
     if(onSale){
