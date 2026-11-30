@@ -1,0 +1,76 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14100c"><title>dedo store</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1410;--gold:#c9962b;--bg:#faf6ef;--mut:#7a6f60}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.bar{position:sticky;top:0;z-index:5;background:#14100cf2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid #c9962b}
+.bar div{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 14px #e0301e66}
+@keyframes sway{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.06)}}@keyframes glow{0%,100%{box-shadow:0 0 8px #e0301e55}50%{box-shadow:0 0 20px #f0b43aaa}}
+.bar img{animation:sway 5s ease-in-out infinite,glow 5s ease-in-out infinite;will-change:transform}
+@media(prefers-reduced-motion:reduce){.bar img,.card{animation:none}}
+.bar b{font-size:1.3rem;font-weight:800;letter-spacing:.5px;direction:ltr;color:#e8c36a}
+.hero{background:linear-gradient(135deg,#14100c 0%,#2b1a10 55%,#8f1d12 100%);color:#fff;margin:14px;border-radius:24px;padding:26px 20px;max-width:972px;margin-inline:auto;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#c9962b22;left:-60px;top:-70px}
+.hero h1{font-size:1.55rem;font-weight:800;line-height:1.4;position:relative;color:#f0cf7a}
+.hero p{opacity:.88;margin-top:8px;font-size:1rem;position:relative}
+.note{background:#f3e7c9;color:#6b4a00;text-align:center;padding:9px;font-size:.88rem;margin:0 14px;border-radius:12px;max-width:972px;margin-inline:auto}
+@media(min-width:1000px){.hero,.note{margin-inline:auto}}
+main{max-width:1000px;margin:0 auto;padding:16px 14px 30px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{--c:#c9962b;flex:0 0 auto;border:1.5px solid color-mix(in srgb,var(--c) 35%,white);background:#fff;color:var(--ink);font:inherit;font-weight:700;padding:9px 18px;font-size:.95rem;border-radius:999px;cursor:pointer;transition:.15s}
+.tab.on{background:var(--c);color:#fff;border-color:transparent;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)}.tab[data-c="الكل"].on{background:linear-gradient(135deg,#14100c,#8f1d12)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{--c:#c9962b;border-top:4px solid var(--c);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 14px #1a141014;display:flex;flex-direction:column;animation:up .35s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.img{aspect-ratio:1/1;background:#eee center/cover;display:flex;align-items:center;justify-content:center;position:relative}
+.img svg{width:46%;height:46%;opacity:.95}
+.tag{position:absolute;top:8px;right:8px;background:#fffffff2;color:var(--c);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.body{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.name{font-weight:700;font-size:.98rem;line-height:1.35}.desc{font-size:.82rem;color:var(--mut);flex:1}
+.price{font-weight:800;color:var(--c);font-size:1rem;margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:.8rem;line-height:1.3;padding:10px 6px;border-radius:12px;margin-top:8px;box-shadow:0 6px 14px #25d36640}
+.btn:active{background:#1ebe5b;transform:scale(.98)}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:10px 0 30px}
+</style></head><body>
+<div class="bar"><div><img src="logo.png" alt="dedo store"><b id="t"></b></div></div>
+<section class="hero"><h1>موضتك بتبدأ من هنا</h1><p id="s"></p></section>
+<div class="note" id="n" hidden>منتجات تجريبية للشكل فقط. الأسعار والمنتجات هتتغير.</div>
+<main><div class="tabs" id="tb"></div><div class="grid" id="g"></div></main>
+<footer>الطلب بيتأكد على واتساب · dedo store</footer>
+<script src="products.js?v=3"></script>
+<script>
+var S=window.SHOP;document.title=S.name;t.textContent=S.name;s.textContent=S.tagline;n.hidden=!S.sample;
+var ICON={"لبس حريمي":'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8l8 6 8-6 6 14-6 3 6 31H18l6-31-6-3z"/></svg>',
+"اكسسوارات":'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 8l8 10H24z"/><circle cx="32" cy="40" r="14"/><path d="M26 38l6 6 6-6"/></svg>',
+"كوتشيات":'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 40V20l12 4 6 8 20 4c8 2 14 4 14 10v2H6z"/><path d="M6 46h52M26 32l-4 6M34 34l-4 6"/></svg>'};
+var BG={"لبس حريمي":"linear-gradient(135deg,#c2410c,#7f1d1d)","اكسسوارات":"linear-gradient(135deg,#d9a93a,#92610a)","كوتشيات":"linear-gradient(135deg,#374151,#111827)"};
+var COL={"لبس حريمي":"#c0261b","اكسسوارات":"#b8860b","كوتشيات":"#334155"};
+var WA='<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a12 12 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.5.8.6-.1 1.800-.7 2-1.400s.2-1.300.2-1.400c-.1-.1-.3-.2-.6-.3z"/></svg>';
+function num(){try{return atob(S.whatsappCode||"").replace(/\D/g,"")}catch(e){return ""}}
+function show(cat){
+  g.innerHTML="";
+  [].forEach.call(tb.children,function(b){b.className="tab"+(b.dataset.c===cat?" on":"")});
+  S.products.filter(function(p){return cat==="الكل"||p.cat===cat}).forEach(function(p,i){
+    var pr=(p.price===null||p.price===undefined)?"السعر عند الطلب":p.price+" "+S.currency;
+    var msg="السلام عليكم، عايز أطلب: "+p.name+(p.price==null?"":" بسعر "+p.price+" "+S.currency)+". ممكن أأكد الطلب؟";
+    var d=document.createElement("div");d.className="card";d.style.setProperty("--c",COL[p.cat]||"#c9962b");d.style.animationDelay=(i*40)+"ms";
+    var im=document.createElement("div");im.className="img";
+    if(p.image){im.style.backgroundImage="url('"+p.image+"')"}else{im.style.background=BG[p.cat]||"linear-gradient(135deg,#d9a93a,#8f1d12)";im.innerHTML=ICON[p.cat]||""}
+    var tg=document.createElement("span");tg.className="tag";tg.textContent=p.cat;im.appendChild(tg);
+    var b=document.createElement("div");b.className="body";
+    [["name",p.name],["desc",p.desc],["price",pr]].forEach(function(x){var e=document.createElement("div");e.className=x[0];e.textContent=x[1];b.appendChild(e)});
+    var a=document.createElement("a");a.className="btn";a.href="#";a.onclick=function(ev){ev.preventDefault();var u="https://wa.me/"+num()+"?text="+encodeURIComponent(msg);window.open(u,"_blank")||(location.href=u)};a.innerHTML=WA;a.appendChild(document.createTextNode("اطلب / أكّد الطلب عبر واتساب"));b.appendChild(a);
+    d.appendChild(im);d.appendChild(b);g.appendChild(d);
+  });
+}
+["الكل"].concat(S.categories).forEach(function(c){var b=document.createElement("button");b.className="tab";b.textContent=c;b.dataset.c=c;if(COL[c])b.style.setProperty("--c",COL[c]);b.onclick=function(){show(c)};tb.appendChild(b)});
+show("الكل");
+</script></body></html>
