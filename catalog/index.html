@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:10px 0 30px}
 <div class="note" id="n" hidden>منتجات تجريبية للشكل فقط. الأسعار والمنتجات هتتغير.</div>
 <main><div class="tabs" id="tb"></div><div class="grid" id="g"></div></main>
 <footer>الطلب بيتأكد على واتساب · dedo store</footer>
-<script src="products.js?v=3"></script>
+<script src="products.js?v=4"></script>
 <script>
 var S=window.SHOP;document.title=S.name;t.textContent=S.name;s.textContent=S.tagline;n.hidden=!S.sample;
 var ICON={"لبس حريمي":'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8l8 6 8-6 6 14-6 3 6 31H18l6-31-6-3z"/></svg>',
@@ -73,4 +73,4 @@ function show(cat){
 }
 ["الكل"].concat(S.categories).forEach(function(c){var b=document.createElement("button");b.className="tab";b.textContent=c;b.dataset.c=c;if(COL[c])b.style.setProperty("--c",COL[c]);b.onclick=function(){show(c)};tb.appendChild(b)});
 show("الكل");
-</script></body></html>
+</script><script src="reviews.js?v=1"></script></body></html>
