@@ -6,6 +6,7 @@ header{background:#0f3d2e;color:#fff;padding:28px 16px;text-align:center}
 header h1{font-size:1.6rem}header p{opacity:.85;margin-top:6px}
 .note{background:#fff3cd;color:#664d03;text-align:center;padding:10px;font-size:.9rem}
 main{max-width:1000px;margin:0 auto;padding:18px 14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 14px}.tab{flex:0 0 auto;border:0;background:#fff;color:#0f3d2e;font:inherit;font-weight:700;padding:9px 12px;font-size:.9rem;border-radius:999px;box-shadow:0 1px 3px #0001}.tab.on{background:#0f3d2e;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0001;display:flex;flex-direction:column}
 .img{aspect-ratio:1/1;background:#e4e7ec center/cover;display:flex;align-items:center;justify-content:center;color:#98a2b3;font-size:.9rem}
@@ -17,21 +18,28 @@ footer{text-align:center;color:#777;font-size:.8rem;padding:20px}
 </style></head><body>
 <header><h1 id="t"></h1><p id="s"></p></header>
 <div class="note" id="n" hidden>منتجات تجريبية للشكل فقط. الأسعار والمنتجات هتتغير.</div>
-<main><div class="grid" id="g"></div></main>
+<main><div class="tabs" id="tb"></div><div class="grid" id="g"></div></main>
 <footer>الطلب بيتأكد على واتساب</footer>
 <script src="products.js"></script>
 <script>
 var S=window.SHOP;document.title=S.name;t.textContent=S.name;s.textContent=S.tagline;n.hidden=!S.sample;
 var num=(S.whatsappNumber||"").replace(/\D/g,"");
-S.products.forEach(function(p){
-  var msg="السلام عليكم، عايز أطلب: "+p.name+" بسعر "+p.price+" "+S.currency+". ممكن أأكد الطلب؟";
-  var href="https://wa.me/"+num+"?text="+encodeURIComponent(msg);
-  var d=document.createElement("div");d.className="card";
-  var im=document.createElement("div");im.className="img";
-  if(p.image){im.style.backgroundImage="url('"+p.image+"')"}else{im.textContent="صورة المنتج"}
-  var b=document.createElement("div");b.className="body";
-  [["name",p.name],["desc",p.desc],["price",p.price+" "+S.currency]].forEach(function(x){var e=document.createElement("div");e.className=x[0];e.textContent=x[1];b.appendChild(e)});
-  var a=document.createElement("a");a.className="btn";a.href=href;a.target="_blank";a.rel="noopener";a.textContent="اطلب / أكّد الطلب عبر واتساب";b.appendChild(a);
-  d.appendChild(im);d.appendChild(b);g.appendChild(d);
-});
+function show(cat){
+  g.innerHTML="";
+  [].forEach.call(tb.children,function(b){b.className="tab"+(b.dataset.c===cat?" on":"")});
+  S.products.filter(function(p){return cat==="الكل"||p.cat===cat}).forEach(function(p){
+    var pr=(p.price===null||p.price===undefined)?"السعر عند الطلب":p.price+" "+S.currency;
+    var msg="السلام عليكم، عايز أطلب: "+p.name+(p.price==null?"":" بسعر "+p.price+" "+S.currency)+". ممكن أأكد الطلب؟";
+    var href="https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+    var d=document.createElement("div");d.className="card";
+    var im=document.createElement("div");im.className="img";
+    if(p.image){im.style.backgroundImage="url('"+p.image+"')"}else{im.textContent="صورة المنتج"}
+    var b=document.createElement("div");b.className="body";
+    [["name",p.name],["desc",p.desc],["price",pr]].forEach(function(x){var e=document.createElement("div");e.className=x[0];e.textContent=x[1];b.appendChild(e)});
+    var a=document.createElement("a");a.className="btn";a.href=href;a.target="_blank";a.rel="noopener";a.textContent="اطلب / أكّد الطلب عبر واتساب";b.appendChild(a);
+    d.appendChild(im);d.appendChild(b);g.appendChild(d);
+  });
+}
+["الكل"].concat(S.categories).forEach(function(c){var b=document.createElement("button");b.className="tab";b.textContent=c;b.dataset.c=c;b.onclick=function(){show(c)};tb.appendChild(b)});
+show("الكل");
 </script></body></html>
